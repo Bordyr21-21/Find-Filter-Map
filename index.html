@@ -1,21 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Мастер классы</title>
     <script src="script.js" defer></script>
 </head>
+
 <body>
     <div>
+
         <select name="" id="select">
-            <option value="AllCtg">Все категории</option>
-            <option value="Art">Творчество</option>
-            <option value="Tech">Техника</option>
+            <option value="">Все категории</option>
+            <option value="Творчество">Творчество</option>
+            <option value="Техника">Техника</option>
         </select>
+
         <label for="FrPlace">Свободные места:</label>
         <input type="checkbox" id="FrPlace">
+        <input type="text" id="search" placeholder="Поиск по названию">
+
+        <button id="showTitle">Показат названия</button>
+        <p id="title"></p>
         <ul id="workshopsList"></ul>
+        <div id="details"></div>
     </div>
 </body>
-</html> 
+
+</html>

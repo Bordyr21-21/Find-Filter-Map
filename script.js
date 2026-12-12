@@ -9,12 +9,47 @@ const workshops = [
 const workshopsList = document.getElementById('workshopsList')
 const FrPlace = document.getElementById('FrPlace')
 const select = document.getElementById('select')
+const search = document.getElementById('search')
+const details = document.getElementById('details')
+const titles = document.getElementById('title')
+const showTitleBtn = document.getElementById('showTitle')
 
+function getVisibleWorkshop() {
+    const category = select.value;
+    const onlyWithPlaces = FrPlace.checked
+    const query = search.value.trim().toLowerCase()
+
+    return workshops.filter((workshop) => {
+        if (category && workshop.category !== category) return false;
+        if (onlyWithPlaces && workshop.places <= 0) return false
+        return true
+    })
+}
+
+function showDetails(id) {
+    const found = workshops.find((workshop) => workshop.id === id)
+
+    if (found === undefined) {
+        details.textContent = 'Ничего не найдено'
+        return
+    }
+    details.textContent = `${found.title}: ${found.description}`
+}
 
 function Render() {
     workshopsList.innerHTML = '';
+    details.innerHTML = ''
 
-    workshops.forEach((el) => {
+    const visible = getVisibleWorkshop();
+
+    if (visible.length === 0) {
+        const li = document.createElement('li')
+        li.textContent = 'Ничего не найдено'
+        workshopsList.append(li)
+        return
+    }
+
+    visible.forEach((el) => {
         const li = document.createElement('li')
         li.textContent = `Название: ${el.title}, Категории: ${el.category}, Места: ${el.places}`;
         workshopsList.append(li)
@@ -22,7 +57,7 @@ function Render() {
 
 }
 
-select.addEventListener('chage', Render)
+select.addEventListener('change', Render)
 FrPlace.addEventListener('change', Render)
 
 Render()
